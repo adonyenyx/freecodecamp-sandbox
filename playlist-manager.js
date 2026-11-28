@@ -3,8 +3,8 @@
 [*] Remove a specific song by its name.
 [*] Replace an existing song.
 [*] Move a selected song to the beginning.
-[] Create a reversed copy without modifying the original.
-[] Display the playlist as a formatted string.
+[*] Create a reversed copy without modifying the original.
+[*] Display the playlist as a formatted string.
 
 */
 
@@ -38,25 +38,33 @@ function replaceSong(playlist, song, replacer){
 function moveSongToStart(playlist, song){
   if(playlist.includes(song)){
     const selectedSong = playlist.splice(playlist.indexOf(song), 1); 
-    playlist.unshift(selectedSong); 
+    playlist.unshift(selectedSong[0]); 
     console.log(`"${song}" was moved to the beginning of the playlist`); 
   } else {
     console.log(`"${song}" is not in the current playlist.`)
   }
+}
 
+function reversePlaylist(playlist){
+  const copyPlaylist = [...playlist]; 
+  copyPlaylist.reverse(); 
+  console.log(copyPlaylist); 
 }
 
 function showPlaylist(playlist){
-  console.log(`Current Playlist: ${playlist}`); 
+  console.log(`Current Playlist: ${playlist.join(",\t")}`); 
 }
 
-showPlaylist(playlist); 
-addSong(playlist, "Money Bag"); 
-showPlaylist(playlist); 
-replaceSong(playlist, "Song A", "Chi Chi");
-showPlaylist(playlist); 
-moveSongToStart(playlist, "Money Bag"); 
-showPlaylist(playlist); 
+
+// showPlaylist(playlist); 
+// addSong(playlist, "Money Bag"); 
+// showPlaylist(playlist); 
+// replaceSong(playlist, "Song A", "Chi Chi");
+// showPlaylist(playlist); 
+// moveSongToStart(playlist, "Song B"); 
+// showPlaylist(playlist); 
+
+
 
 
 
