@@ -4,28 +4,26 @@ Sentence Analyzer Requirements:
 [*] Display the first and last words.
 [*] Reverse the order of the words.
 [*] Check whether a specific word exists.
-[ ] Extract the first three words.
-[ ] Reconstruct the sentence from an array.
+[*] Extract the first three words.
+[*] Reconstruct the sentence from an array.
 */
 
 const sentence = "I am learning JavaScript every day";
 const arrSen = sentence.split(" ");
-
 const total = arrSen.length; 
-const first = arrSen[0]; 
-const last = arrSen[total - 1]; 
 
 
 function showFirstAndLast(sentence){
   const first = sentence[0]; 
-  const last = sentence[total - 1]; 
+  const last = sentence[sentence.length - 1]; 
   console.log(`First word : "${first}"`);
   console.log(`Last word: "${last}"`)
 }
 
 function reverseSentence(sentence){
-  sentence.reverse(); 
-  console.log(`Reversed Sentece: "${sentence.join(" ")}"`);
+  const copy = sentence.slice(); 
+  copy.reverse(); 
+  console.log(`Reversed Sentence: "${copy.join(" ")}"`);
 }
 
 function checkWord(sentence, word){
@@ -36,4 +34,11 @@ function checkWord(sentence, word){
   }
 }
 
-checkWord(arrSen, "Happy"); 
+function firstThree(sentence){
+  let firstThreeWords = sentence.slice(0, 3); 
+  console.log(`First three words: "${firstThreeWords.join(" ")}"`); 
+}
+
+function reconstruct(arry){
+  console.log(arry.join(" ")); 
+}
